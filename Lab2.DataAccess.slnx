@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Lab2.Console/Lab2.Console.csproj" Id="3a8fcb39-23f7-4ce4-96ba-6f6d8d333975" />
+  <Project Path="Lab2.DataAccess/Lab2.DataAccess.csproj" />
+</Solution>
