@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Lab2.DataAccess
 {
@@ -16,5 +17,7 @@ namespace Lab2.DataAccess
         [StringLength(50)]
         public string Address { get; set; }
         public List<Book> Books { get; set; }
+
+        
     }
 }

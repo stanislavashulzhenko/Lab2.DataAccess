@@ -20,10 +20,10 @@ namespace Lab2.DataAccess
         public string Author { get; set; }
 
         [Required]
-        [StringLength(50)]
+        [Range(1, 10000)]
         public int PageCount { get; set; }
 
-        public Library Library { get; set; }
-        public Publisher Publisher { get; set; }
+        public Library? Library { get; set; }
+        public Publisher? Publisher { get; set; }
     }
 }
