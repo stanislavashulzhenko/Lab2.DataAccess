@@ -13,14 +13,24 @@ namespace Lab2.DataAccess
         {
         }
 
+        public LibraryDbContext(DbContextOptions<LibraryDbContext> options) : base(options)
+        {
+        }
+
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-            => optionsBuilder.UseSqlServer(
-                "Data Source = (LocalDB)\\MSSQLLocalDB; AttachDbFilename=C:\\Users\\stanislava\\source\\repos\\Lab2.DataAccess\\Lab2.DataAccess\\LibraryDb.mdf;Integrated Security = True");
+        {
+            if (optionsBuilder.IsConfigured)
+            {
+                return;
+            }
+            
+            optionsBuilder.UseSqlServer(
+                @"Data Source=(LocalDB)\MSSQLLocalDB;" +
+                @"AttachDbFilename=C:\Users\stanislava\source\repos\Lab2.DataAccess\Lab2.DataAccess\LibraryDb.mdf;" +
+                @"Integrated Security=True");
+            
+        }
 
-
-
-
-
-        
     }
 }
