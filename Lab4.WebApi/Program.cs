@@ -1,5 +1,9 @@
+using Lab2.DataAccess;
+using Lab2.DataAccess.Interfaces;
+using Lab2.DataAccess.Services;
+using Scalar.AspNetCore;
 
-namespace Lab4.WebApi
+namespace Lab4.WebAPI
 {
     public class Program
     {
@@ -10,8 +14,10 @@ namespace Lab4.WebApi
             // Add services to the container.
 
             builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            builder.Services.AddDbContext<LibraryDbContext>();
+            builder.Services.AddScoped<ILibraryRepository, LibraryRepositoryService>();
 
             var app = builder.Build();
 
@@ -19,12 +25,13 @@ namespace Lab4.WebApi
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 
